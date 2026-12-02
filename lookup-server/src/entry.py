@@ -28,6 +28,7 @@ async def root():
 @app.get("/query")
 async def query(q: str, request: Request):
     hyperdrive = request.app.state.hyperdrive
+    print("Start db connection")
     # start db connection
     con = pg8000.native.Connection(
         user=hyperdrive.user,
@@ -36,11 +37,17 @@ async def query(q: str, request: Request):
         host=hyperdrive.host,
         port=int(hyperdrive.port),
     )
-
+    print("DB connection started")
+    print("Initializing DB for jobs")
     init_job_db(con)
+    print("DB initialized for jobs")
     # TODO make creating a new job only when the results are insufficient
+    print("Creating new job")
     create_new_job(con)
+    print("New job created")
+    print("Querying db")
     results = query_db(q, con)
+    print("Query results obtained")
     con.close()
     return {"results": results}
 
