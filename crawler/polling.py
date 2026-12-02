@@ -1,6 +1,6 @@
 import os
+import time
 
-# import time
 import psycopg
 from index import init_crawl
 
@@ -95,8 +95,8 @@ while True:
 
     cur.close()
     conn.close()
-    # print("Sleeping......")
-    # time.sleep(10)
-    break
+    print("Sleeping......")
+    time.sleep(10)
+   
 
-print("Polling stopped.")
+
