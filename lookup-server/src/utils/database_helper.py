@@ -1,12 +1,8 @@
 def init_job_db(con):
-    print("Testing connection with SELECT 1")
+    print("INIT 1: Testing connection")
+    con.run("SELECT 1")
 
-    result = con.run("SELECT 1")
-
-    print("SELECT 1 completed:", result)
-
-    print("Creating crawl_jobs table")
-
+    print("INIT 2: Creating table")
     con.run("""
         CREATE TABLE IF NOT EXISTS crawl_jobs (
             id SERIAL PRIMARY KEY,
@@ -14,16 +10,23 @@ def init_job_db(con):
         )
     """)
 
-    print("Table creation completed")
+    print("INIT 3: Table created")
 
 
 def create_new_job(con):
     print("Inserting new job into crawl_jobs table")
-    con.run(
-        """
+
+    try:
+        result = con.run(
+            """
             INSERT INTO crawl_jobs(status)
             VALUES (:status)
-        """,
-        status="pending",
-    )
-    print("New job inserted into crawl_jobs table")
+            """,
+            status="pending",
+        )
+
+        print("New job inserted:", result)
+
+    except Exception as e:
+        print("JOB INSERT ERROR:", repr(e))
+        raise
