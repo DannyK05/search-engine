@@ -46,11 +46,16 @@ async def query(q: str, request: Request):
         # init_job_db(con)
        
         print("STEP 3: Creating new job")
-        create_new_job(con)
-    
+        # create_new_job(con)
+        # con.run(
+        #     """
+        #     INSERT INTO crawl_jobs(status)
+        #     VALUES (:status)
+        #     """,
+        #     status="pending",
+        # )
         print("STEP 4: Querying DB")
         results = query_db(q, con)
-        con.close()
         return {"results": results}
     finally:
         con.close()
