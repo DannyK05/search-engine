@@ -31,6 +31,12 @@ async def root():
 async def query(q: str, request: Request):
 
     print("STEP 1: Connecting")
+    
+    print("DB_HOST configured:", bool(os.getenv("DB_HOST")))
+    print("DB_PORT configured:", bool(os.getenv("DB_PORT")))
+    print("DB_NAME configured:", bool(os.getenv("DB_NAME")))
+    print("DB_USER configured:", bool(os.getenv("DB_USER")))
+    print("DB_PASSWORD configured:", bool(os.getenv("DB_PASSWORD")))
 
     con = pg8000.native.Connection(
         user=os.getenv("PROD_DB_USER"),
