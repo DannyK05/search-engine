@@ -1,15 +1,15 @@
 [project]
 name = "lookup-server"
 version = "0.1.0"
-description = "A FastAPI application running on Cloudflare Workers"
+description = "A FastAPI application"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "dotenv>=0.9.9",
-    "fastapi",
+    "fastapi[standard]",
     "pg8000>=1.31.5",
     "scramp==1.4.6",
 ]
 
 [dependency-groups]
-dev = ["workers-py", "workers-runtime-sdk"]
+dev = []
