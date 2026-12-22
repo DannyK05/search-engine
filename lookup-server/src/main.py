@@ -11,7 +11,7 @@ app = FastAPI()
 load_dotenv()
 
 origins = [
-    "http://localhost:5173","https://look-up-iota.vercel.app/",
+    "http://localhost:5173","https://look-up-iota.vercel.app",
 ]
 
 app.add_middleware(
